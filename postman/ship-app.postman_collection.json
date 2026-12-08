@@ -1,0 +1,2289 @@
+{
+  "info": {
+    "name": "ship-app",
+    "description": "ShipTest backend API, organized by feature. Start the app with `npm run dev`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "description": "Accounts and sessions. Login sets the `auth_session` cookie, which Postman stores and resends automatically.",
+      "item": [
+        {
+          "name": "Negative Tests",
+          "description": "Rejected and invalid input for Authentication.",
+          "item": [
+            {
+              "name": "Register - missing field",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/register",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"email\": \"negative_{{$randomUUID}}@example.com\",\n \"password\": \"Test@1234\",\n \"fullName\": \"Sara Ali\",\n \"phone\": \"0501234567\",\n \"country\": \"Saudi Arabia\",\n \"city\": \"Riyadh\",\n \"street\": \"\",\n \"postalCode\": \"12345\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"All fields are required\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Register - invalid email",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/register",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"email\": \"not-an-email\",\n \"password\": \"Test@1234\",\n \"fullName\": \"Sara Ali\",\n \"phone\": \"0501234567\",\n \"country\": \"Saudi Arabia\",\n \"city\": \"Riyadh\",\n \"street\": \"King Fahd Road 12\",\n \"postalCode\": \"12345\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Invalid email format\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Register - short password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/register",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"email\": \"negative_{{$randomUUID}}@example.com\",\n \"password\": \"12345\",\n \"fullName\": \"Sara Ali\",\n \"phone\": \"0501234567\",\n \"country\": \"Saudi Arabia\",\n \"city\": \"Riyadh\",\n \"street\": \"King Fahd Road 12\",\n \"postalCode\": \"12345\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"at least 6 characters\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Register - short phone",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/register",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"email\": \"negative_{{$randomUUID}}@example.com\",\n \"password\": \"Test@1234\",\n \"fullName\": \"Sara Ali\",\n \"phone\": \"12345\",\n \"country\": \"Saudi Arabia\",\n \"city\": \"Riyadh\",\n \"street\": \"King Fahd Road 12\",\n \"postalCode\": \"12345\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"between 10-15\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Register - email already used",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/register",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"email\": \"{{email}}\",\n \"password\": \"Test@1234\",\n \"fullName\": \"Sara Ali\",\n \"phone\": \"0501234567\",\n \"country\": \"Saudi Arabia\",\n \"city\": \"Riyadh\",\n \"street\": \"King Fahd Road 12\",\n \"postalCode\": \"12345\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 409', () => pm.response.to.have.status(409));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"already registered\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Login - missing password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"email\": \"{{email}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Email and password are required\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Login - wrong password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"email\": \"{{email}}\",\n \"password\": \"wrong-password\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 401', () => pm.response.to.have.status(401));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Invalid email or password\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Login - unknown email",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"email\": \"nobody@example.com\",\n \"password\": \"Test@1234\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 401', () => pm.response.to.have.status(401));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Invalid email or password\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Current User - signed out",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/auth/me"
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "call('/api/auth/logout', {}, () => {});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 401', () => pm.response.to.have.status(401));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Unauthorized\"));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/register",
+            "description": "Creates an account and signs it in. Postman generates a new random email on each send.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"postman_{{$randomUUID}}@example.com\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Sara Ali\",\n  \"phone\": \"0501234567\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"street\": \"King Fahd Road 12\",\n  \"postalCode\": \"12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "description": "Signs in with a seeded user. 400 if a field is missing, 401 for bad credentials.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/me",
+            "description": "Returns the signed-in user. 401 when signed out."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/logout",
+            "description": "Clears the session cookie."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Form Rules",
+      "description": "Configuration for each section of the booking form. Public, read only.",
+      "item": [
+        {
+          "name": "Negative Tests",
+          "description": "Rejected and invalid input for Form Rules.",
+          "item": [
+            {
+              "name": "Package Rules - missing countries",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/rules/package",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"countries are required\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Service Rules - missing shipment type",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/rules/service",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"shipmentType is required\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Service Rules - invalid shipment type",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/rules/service",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"shipmentType\": \"Moon\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Invalid shipment type\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Receiver Rules - Gulf to Iraq is flagged",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/rules/receiver",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"country\": \"Saudi Arabia\"\n },\n \"to\": {\n  \"country\": \"Iraq\"\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"not currently available\"));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sender Rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rules/sender",
+            "description": "Sender fields. Street is required for Gulf countries.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": {\n    \"country\": \"Saudi Arabia\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Receiver Rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rules/receiver",
+            "description": "Receiver fields. A blocked route (Gulf to Iraq) still returns 200 with `validationErrors`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": {\n    \"country\": \"Saudi Arabia\"\n  },\n  \"to\": {\n    \"country\": \"Jordan\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Package Rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rules/package",
+            "description": "Weight cap and item-description rule for the route.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": {\n    \"country\": \"Egypt\"\n  },\n  \"to\": {\n    \"country\": \"Saudi Arabia\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Service Rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rules/service",
+            "description": "Services for a shipment type (`Domestic`, `IntraGulf`, `International`), filtered by weight.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shipmentType\": \"IntraGulf\",\n  \"package\": {\n    \"weight\": 15\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Additional Options Rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rules/additional-options",
+            "description": "Signature and pickup rules for the route and weight.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": {\n    \"country\": \"Saudi Arabia\"\n  },\n  \"to\": {\n    \"country\": \"Jordan\"\n  },\n  \"package\": {\n    \"weight\": 20\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pricing",
+      "description": "Live price preview. Public. Does not apply route or business rules.",
+      "item": [
+        {
+          "name": "Negative Tests",
+          "description": "Rejected and invalid input for Pricing.",
+          "item": [
+            {
+              "name": "Rate - missing fields",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/rates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"All required fields\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Rate - zero weight",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/rates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"serviceId\": \"gulf_standard\",\n \"weight\": 0,\n \"senderCountry\": \"Kuwait\",\n \"receiverCountry\": \"Saudi Arabia\",\n \"pickupMethod\": \"home\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"All required fields\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Rate - unknown service",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/rates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"serviceId\": \"teleport\",\n \"weight\": 15,\n \"senderCountry\": \"Kuwait\",\n \"receiverCountry\": \"Saudi Arabia\",\n \"pickupMethod\": \"home\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Service not found\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Rate - over service weight limit",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/rates",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"serviceId\": \"gulf_standard\",\n \"weight\": 40,\n \"senderCountry\": \"Kuwait\",\n \"receiverCountry\": \"Saudi Arabia\",\n \"pickupMethod\": \"home\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"exceeds service maximum\"));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Calculate Rate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rates",
+            "description": "Service IDs: domestic_standard, domestic_express, gulf_standard, gulf_express, international_economy, international_standard.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceId\": \"gulf_standard\",\n  \"weight\": 15,\n  \"senderCountry\": \"Kuwait\",\n  \"receiverCountry\": \"Saudi Arabia\",\n  \"pickupMethod\": \"home\",\n  \"signatureRequired\": true,\n  \"containsLiquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Has a total price', () => pm.expect(pm.response.json().totalPrice).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shipments",
+      "description": "The signed-in user's shipments. Run in order: the create requests save IDs used by the ones after them.",
+      "item": [
+        {
+          "name": "Negative Tests",
+          "description": "Rejected and invalid input for Shipments.",
+          "item": [
+            {
+              "name": "List - signed out",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/shipments"
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "call('/api/auth/logout', {}, () => {});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 401', () => pm.response.to.have.status(401));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Unauthorized\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create and Finalize - signed out",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/finalize",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"name\": \"Khalid Al-Otaibi\",\n  \"phone\": \"0551234567\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"street\": \"King Fahd Road\",\n  \"postalCode\": \"12211\"\n },\n \"to\": {\n  \"name\": \"Sara Ali\",\n  \"phone\": \"0559876543\",\n  \"country\": \"Kuwait\",\n  \"city\": \"Kuwait City\",\n  \"street\": \"Gulf Rd 9\",\n  \"postalCode\": \"13001\"\n },\n \"package\": {\n  \"weight\": 5,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"description\": \"\"\n },\n \"service\": {\n  \"type\": \"gulf_standard\",\n  \"pickupMethod\": \"home\",\n  \"shipmentType\": \"IntraGulf\"\n },\n \"additional\": {\n  \"signature\": true,\n  \"liquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "call('/api/auth/logout', {}, () => {});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 401', () => pm.response.to.have.status(401));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Unauthorized\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get - invalid ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/shipments/abc"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Invalid shipment ID\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get - not found",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/shipments/999999999"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Shipment not found\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get - another user's shipment",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/shipments/{{otherShipmentId}}"
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "// Another user creates a draft, then the main user signs back in.",
+                      "call('/api/auth/login', { email: 'uae@qacart.com', password: '{{password}}' }, () => {",
+                      "  call('/api/shipments/draft', {}, (err, res) => {",
+                      "    pm.collectionVariables.set('otherShipmentId', res.json().shipment.id);",
+                      "    call('/api/auth/login', { email: '{{email}}', password: '{{password}}' }, () => {});",
+                      "  });",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Shipment not found\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Delete - not found",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{baseUrl}}/api/shipments/999999999"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Shipment not found\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Save Draft - negative weight",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/draft",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"package\": {\n  \"weight\": -1\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Weight must be a valid number\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create Draft (flat) - missing fields",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Failed to create shipment\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize - empty body",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/finalize",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Validation failed\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize - Gulf to Iraq",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/finalize",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"name\": \"Khalid Al-Otaibi\",\n  \"phone\": \"0551234567\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"street\": \"King Fahd Road\",\n  \"postalCode\": \"12211\"\n },\n \"to\": {\n  \"name\": \"Sara Ali\",\n  \"phone\": \"0559876543\",\n  \"country\": \"Iraq\",\n  \"city\": \"Baghdad\",\n  \"street\": \"Gulf Rd 9\",\n  \"postalCode\": \"13001\"\n },\n \"package\": {\n  \"weight\": 5,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"description\": \"\"\n },\n \"service\": {\n  \"type\": \"international_economy\",\n  \"pickupMethod\": \"home\"\n },\n \"additional\": {\n  \"signature\": true,\n  \"liquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"not currently available\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize - domestic over 50 kg",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/finalize",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"name\": \"Khalid Al-Otaibi\",\n  \"phone\": \"0551234567\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"street\": \"King Fahd Road\",\n  \"postalCode\": \"12211\"\n },\n \"to\": {\n  \"name\": \"Sara Ali\",\n  \"phone\": \"0559876543\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Jeddah\",\n  \"street\": \"Gulf Rd 9\",\n  \"postalCode\": \"13001\"\n },\n \"package\": {\n  \"weight\": 51,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"description\": \"\"\n },\n \"service\": {\n  \"type\": \"domestic_standard\",\n  \"pickupMethod\": \"postal_office\"\n },\n \"additional\": {\n  \"signature\": true,\n  \"liquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Weight cannot exceed 50 kg\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize - Gulf street missing",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/finalize",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"name\": \"Khalid Al-Otaibi\",\n  \"phone\": \"0551234567\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"street\": \"King Fahd Road\",\n  \"postalCode\": \"12211\"\n },\n \"to\": {\n  \"name\": \"Sara Ali\",\n  \"phone\": \"0559876543\",\n  \"country\": \"Kuwait\",\n  \"city\": \"Kuwait City\",\n  \"street\": \"\",\n  \"postalCode\": \"13001\"\n },\n \"package\": {\n  \"weight\": 5,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"description\": \"\"\n },\n \"service\": {\n  \"type\": \"gulf_standard\",\n  \"pickupMethod\": \"home\"\n },\n \"additional\": {\n  \"signature\": true,\n  \"liquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Street address is required\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize - Jordan without signature",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/finalize",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"name\": \"Khalid Al-Otaibi\",\n  \"phone\": \"0551234567\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"street\": \"King Fahd Road\",\n  \"postalCode\": \"12211\"\n },\n \"to\": {\n  \"name\": \"Sara Ali\",\n  \"phone\": \"0559876543\",\n  \"country\": \"Jordan\",\n  \"city\": \"Amman\",\n  \"street\": \"Gulf Rd 9\",\n  \"postalCode\": \"13001\"\n },\n \"package\": {\n  \"weight\": 5,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"description\": \"\"\n },\n \"service\": {\n  \"type\": \"international_economy\",\n  \"pickupMethod\": \"home\"\n },\n \"additional\": {\n  \"signature\": false,\n  \"liquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Signature is required\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize - home pickup over 17 kg",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/finalize",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"name\": \"Khalid Al-Otaibi\",\n  \"phone\": \"0551234567\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"street\": \"King Fahd Road\",\n  \"postalCode\": \"12211\"\n },\n \"to\": {\n  \"name\": \"Sara Ali\",\n  \"phone\": \"0559876543\",\n  \"country\": \"Kuwait\",\n  \"city\": \"Kuwait City\",\n  \"street\": \"Gulf Rd 9\",\n  \"postalCode\": \"13001\"\n },\n \"package\": {\n  \"weight\": 20,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"description\": \"\"\n },\n \"service\": {\n  \"type\": \"gulf_standard\",\n  \"pickupMethod\": \"home\"\n },\n \"additional\": {\n  \"signature\": true,\n  \"liquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Home pickup is not available\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize - item description missing",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/finalize",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"name\": \"Khalid Al-Otaibi\",\n  \"phone\": \"0551234567\",\n  \"country\": \"Egypt\",\n  \"city\": \"Cairo\",\n  \"street\": \"King Fahd Road\",\n  \"postalCode\": \"12211\"\n },\n \"to\": {\n  \"name\": \"Sara Ali\",\n  \"phone\": \"0559876543\",\n  \"country\": \"Kuwait\",\n  \"city\": \"Kuwait City\",\n  \"street\": \"Gulf Rd 9\",\n  \"postalCode\": \"13001\"\n },\n \"package\": {\n  \"weight\": 5,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"description\": \"\"\n },\n \"service\": {\n  \"type\": \"international_economy\",\n  \"pickupMethod\": \"home\"\n },\n \"additional\": {\n  \"signature\": true,\n  \"liquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Item description is required\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize - unknown service",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/finalize",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"name\": \"Khalid Al-Otaibi\",\n  \"phone\": \"0551234567\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"street\": \"King Fahd Road\",\n  \"postalCode\": \"12211\"\n },\n \"to\": {\n  \"name\": \"Sara Ali\",\n  \"phone\": \"0559876543\",\n  \"country\": \"Kuwait\",\n  \"city\": \"Kuwait City\",\n  \"street\": \"Gulf Rd 9\",\n  \"postalCode\": \"13001\"\n },\n \"package\": {\n  \"weight\": 5,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"description\": \"\"\n },\n \"service\": {\n  \"type\": \"teleport\",\n  \"pickupMethod\": \"home\"\n },\n \"additional\": {\n  \"signature\": true,\n  \"liquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Failed to calculate cost\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize Draft - incomplete draft",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": "{{baseUrl}}/api/shipments/{{incompleteId}}/finalize"
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "call('/api/shipments/draft', {}, (err, res) => pm.collectionVariables.set('incompleteId', res.json().shipment.id));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"cannot be finalized\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finalize Draft - already finalized",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": "{{baseUrl}}/api/shipments/{{finalizedId}}/finalize"
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "call('/api/shipments/finalize', {\"from\": {\"name\": \"Khalid Al-Otaibi\", \"phone\": \"0551234567\", \"country\": \"Saudi Arabia\", \"city\": \"Riyadh\", \"street\": \"King Fahd Road\", \"postalCode\": \"12211\"}, \"to\": {\"name\": \"Sara Ali\", \"phone\": \"0559876543\", \"country\": \"Kuwait\", \"city\": \"Kuwait City\", \"street\": \"Gulf Rd 9\", \"postalCode\": \"13001\"}, \"package\": {\"weight\": 5, \"length\": 30, \"width\": 20, \"height\": 10, \"description\": \"\"}, \"service\": {\"type\": \"gulf_standard\", \"pickupMethod\": \"home\", \"shipmentType\": \"IntraGulf\"}, \"additional\": {\"signature\": true, \"liquid\": false, \"insurance\": true, \"packaging\": false}}, (err, res) => pm.collectionVariables.set('finalizedId', res.json().shipment.id));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"already finalized\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update - finalized shipment",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/shipments/{{finalizedId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"from\": {\n  \"name\": \"Khalid Al-Otaibi\",\n  \"phone\": \"0551234567\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"street\": \"King Fahd Road\",\n  \"postalCode\": \"12211\"\n },\n \"to\": {\n  \"name\": \"Sara Ali\",\n  \"phone\": \"0559876543\",\n  \"country\": \"Kuwait\",\n  \"city\": \"Kuwait City\",\n  \"street\": \"Gulf Rd 9\",\n  \"postalCode\": \"13001\"\n },\n \"package\": {\n  \"weight\": 5,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"description\": \"\"\n },\n \"service\": {\n  \"type\": \"gulf_standard\",\n  \"pickupMethod\": \"home\",\n  \"shipmentType\": \"IntraGulf\"\n },\n \"additional\": {\n  \"signature\": true,\n  \"liquid\": false,\n  \"insurance\": true,\n  \"packaging\": false\n }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "call('/api/shipments/finalize', {\"from\": {\"name\": \"Khalid Al-Otaibi\", \"phone\": \"0551234567\", \"country\": \"Saudi Arabia\", \"city\": \"Riyadh\", \"street\": \"King Fahd Road\", \"postalCode\": \"12211\"}, \"to\": {\"name\": \"Sara Ali\", \"phone\": \"0559876543\", \"country\": \"Kuwait\", \"city\": \"Kuwait City\", \"street\": \"Gulf Rd 9\", \"postalCode\": \"13001\"}, \"package\": {\"weight\": 5, \"length\": 30, \"width\": 20, \"height\": 10, \"description\": \"\"}, \"service\": {\"type\": \"gulf_standard\", \"pickupMethod\": \"home\", \"shipmentType\": \"IntraGulf\"}, \"additional\": {\"signature\": true, \"liquid\": false, \"insurance\": true, \"packaging\": false}}, (err, res) => pm.collectionVariables.set('finalizedId', res.json().shipment.id));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Only drafts can be edited\"));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "List Shipments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/shipments?status=all&shipmentType=all&sortBy=createdAt&sortOrder=desc&page=1&limit=10",
+            "description": "Filtering, sorting and pagination.\n\nQuery parameters:\n- `status`: all | draft | finalized\n- `shipmentType`: all | Domestic | IntraGulf | International\n- `sortBy`: createdAt | totalCost | status\n- `sortOrder`: asc | desc\n- `page`: integer\n- `limit`: integer"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save Draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/shipments/draft",
+            "description": "Saves a draft with basic validation only. Stores `shipmentId`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": {\n    \"name\": \"Khalid Al-Otaibi\",\n    \"phone\": \"0551234567\",\n    \"country\": \"Saudi Arabia\",\n    \"city\": \"Riyadh\",\n    \"street\": \"King Fahd Road\",\n    \"postalCode\": \"12211\"\n  },\n  \"to\": {\n    \"name\": \"Sara Ali\",\n    \"phone\": \"0559876543\",\n    \"country\": \"Kuwait\",\n    \"city\": \"Kuwait City\",\n    \"street\": \"Gulf Rd 9\",\n    \"postalCode\": \"13001\"\n  },\n  \"package\": {\n    \"weight\": 5,\n    \"length\": 30,\n    \"width\": 20,\n    \"height\": 10,\n    \"description\": \"\"\n  },\n  \"service\": {\n    \"type\": \"gulf_standard\",\n    \"pickupMethod\": \"home\",\n    \"shipmentType\": \"IntraGulf\"\n  },\n  \"additional\": {\n    \"signature\": true,\n    \"liquid\": false,\n    \"insurance\": true,\n    \"packaging\": false\n  },\n  \"rates\": {\n    \"base\": 39.5,\n    \"insurance\": 15,\n    \"signature\": 5,\n    \"packaging\": 0,\n    \"total\": 59.5\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "if (pm.response.code < 300) pm.collectionVariables.set('shipmentId', pm.response.json().shipment.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Shipment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/shipments/{{shipmentId}}",
+            "description": "404 for a missing or another user's shipment."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Draft",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/shipments/{{shipmentId}}",
+            "description": "Full replace of a draft. Omitted fields are blanked. Finalized shipments are rejected.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": {\n    \"name\": \"Khalid Al-Otaibi\",\n    \"phone\": \"0551234567\",\n    \"country\": \"Saudi Arabia\",\n    \"city\": \"Riyadh\",\n    \"street\": \"King Fahd Road\",\n    \"postalCode\": \"12211\"\n  },\n  \"to\": {\n    \"name\": \"Sara Ali\",\n    \"phone\": \"0559876543\",\n    \"country\": \"Kuwait\",\n    \"city\": \"Kuwait City\",\n    \"street\": \"Gulf Rd 9\",\n    \"postalCode\": \"13001\"\n  },\n  \"package\": {\n    \"weight\": 5,\n    \"length\": 30,\n    \"width\": 20,\n    \"height\": 10,\n    \"description\": \"\"\n  },\n  \"service\": {\n    \"type\": \"gulf_standard\",\n    \"pickupMethod\": \"home\",\n    \"shipmentType\": \"IntraGulf\"\n  },\n  \"additional\": {\n    \"signature\": true,\n    \"liquid\": false,\n    \"insurance\": true,\n    \"packaging\": false\n  },\n  \"rates\": {\n    \"base\": 39.5,\n    \"insurance\": 15,\n    \"signature\": 5,\n    \"packaging\": 0,\n    \"total\": 59.5\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Finalize Draft",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/shipments/{{shipmentId}}/finalize",
+            "description": "Full validation and server-side pricing of an existing draft."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create and Finalize",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/shipments/finalize",
+            "description": "Creates a finalized shipment in one step. Client prices are ignored.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": {\n    \"name\": \"Khalid Al-Otaibi\",\n    \"phone\": \"0551234567\",\n    \"country\": \"Saudi Arabia\",\n    \"city\": \"Riyadh\",\n    \"street\": \"King Fahd Road\",\n    \"postalCode\": \"12211\"\n  },\n  \"to\": {\n    \"name\": \"Sara Ali\",\n    \"phone\": \"0559876543\",\n    \"country\": \"Kuwait\",\n    \"city\": \"Kuwait City\",\n    \"street\": \"Gulf Rd 9\",\n    \"postalCode\": \"13001\"\n  },\n  \"package\": {\n    \"weight\": 5,\n    \"length\": 30,\n    \"width\": 20,\n    \"height\": 10,\n    \"description\": \"\"\n  },\n  \"service\": {\n    \"type\": \"gulf_standard\",\n    \"pickupMethod\": \"home\",\n    \"shipmentType\": \"IntraGulf\"\n  },\n  \"additional\": {\n    \"signature\": true,\n    \"liquid\": false,\n    \"insurance\": true,\n    \"packaging\": false\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Draft (flat body)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/shipments",
+            "description": "Legacy flat format. No validation.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"senderName\": \"Khalid Al-Otaibi\",\n  \"senderPhone\": \"0551234567\",\n  \"senderCountry\": \"Saudi Arabia\",\n  \"senderCity\": \"Riyadh\",\n  \"senderStreet\": \"King Fahd Road\",\n  \"senderPostalCode\": \"12211\",\n  \"receiverName\": \"Sara Ali\",\n  \"receiverPhone\": \"0559876543\",\n  \"receiverCountry\": \"Kuwait\",\n  \"receiverCity\": \"Kuwait City\",\n  \"receiverStreet\": \"Gulf Rd 9\",\n  \"receiverPostalCode\": \"13001\",\n  \"weight\": 5,\n  \"length\": 30,\n  \"width\": 20,\n  \"height\": 10,\n  \"itemDescription\": \"\",\n  \"shipmentType\": \"IntraGulf\",\n  \"serviceType\": \"gulf_standard\",\n  \"pickupMethod\": \"home\",\n  \"signatureRequired\": false,\n  \"containsLiquid\": false,\n  \"insurance\": false,\n  \"packaging\": false,\n  \"baseCost\": 39.5,\n  \"insuranceCost\": 0,\n  \"signatureCost\": 0,\n  \"packagingCost\": 0,\n  \"totalCost\": 39.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Shipment",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/shipments/{{shipmentId}}",
+            "description": "Permanently removes a draft, or cancels a finalized shipment. Defaults to the one made by Save Draft."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Signs in before each request in this folder, so the folder works on its own.",
+              "pm.sendRequest({",
+              "  url: pm.variables.replaceIn('{{baseUrl}}/api/auth/login'),",
+              "  method: 'POST',",
+              "  header: { 'Content-Type': 'application/json' },",
+              "  body: { mode: 'raw', raw: JSON.stringify({ email: pm.variables.get('email'), password: pm.variables.get('password') }) }",
+              "}, (err, res) => { if (err || res.code !== 200) console.error('Auto login failed', err || res.text()); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Agent",
+      "description": "Shipment agent. Chat calls the paid AI provider.",
+      "item": [
+        {
+          "name": "Negative Tests",
+          "description": "Rejected and invalid input for AI Agent.",
+          "item": [
+            {
+              "name": "Chat - signed out",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/agent/chat",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"message\": \"Hi\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "call('/api/auth/logout', {}, () => {});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 401', () => pm.response.to.have.status(401));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Unauthorized\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Chat - missing message",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/agent/chat",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400, or 503 without an API key', () => pm.expect(pm.response.code).to.be.oneOf([400, 503]));",
+                      "if (pm.response.code === 400) pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"message is required\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Chat - message too long",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/agent/chat",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"message\": \"{{longMessage}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('longMessage', 'a'.repeat(4001));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400, or 503 without an API key', () => pm.expect(pm.response.code).to.be.oneOf([400, 503]));",
+                      "if (pm.response.code === 400) pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"too long\"));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Agent Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/agent/health",
+            "description": "Public configuration check. Never calls the AI provider."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Agent Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agent/chat",
+            "description": "One turn of the shipment agent. Returns 503 when `OPENROUTER_API_KEY` is not set in the app's `.env`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"How much to send 12 kg from Saudi Arabia to Egypt, economy, home pickup, with insurance?\",\n  \"history\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200 or 503', () => pm.expect(pm.response.code).to.be.oneOf([200, 503]));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Signs in before each request in this folder, so the folder works on its own.",
+              "pm.sendRequest({",
+              "  url: pm.variables.replaceIn('{{baseUrl}}/api/auth/login'),",
+              "  method: 'POST',",
+              "  header: { 'Content-Type': 'application/json' },",
+              "  body: { mode: 'raw', raw: JSON.stringify({ email: pm.variables.get('email'), password: pm.variables.get('password') }) }",
+              "}, (err, res) => { if (err || res.code !== 200) console.error('Auto login failed', err || res.text()); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documentation Assistant",
+      "description": "Answers from the indexed documentation (`npm run ingest`).",
+      "item": [
+        {
+          "name": "Negative Tests",
+          "description": "Rejected and invalid input for Documentation Assistant.",
+          "item": [
+            {
+              "name": "Ask - signed out",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/assistant/ask",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"question\": \"Hi\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "call('/api/auth/logout', {}, () => {});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 401', () => pm.response.to.have.status(401));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Unauthorized\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Search - signed out",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/assistant/search",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \"query\": \"Iraq\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const call = (path, body, next) => pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}' + path), method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: pm.variables.replaceIn(JSON.stringify(body)) } }, next);",
+                      "call('/api/auth/logout', {}, () => {});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 401', () => pm.response.to.have.status(401));",
+                      "pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"Unauthorized\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ask - missing question",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/assistant/ask",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400, or 503 without an API key', () => pm.expect(pm.response.code).to.be.oneOf([400, 503]));",
+                      "if (pm.response.code === 400) pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"question is required\"));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Search - missing query",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/assistant/search",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status is 400, or 503 without an API key', () => pm.expect(pm.response.code).to.be.oneOf([400, 503]));",
+                      "if (pm.response.code === 400) pm.test('Explains the rejection', () => pm.expect(pm.response.text()).to.include(\"query is required\"));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ask",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/assistant/ask",
+            "description": "Answer with citations. `k` is 1 to 10. Returns 503 when `OPENROUTER_API_KEY` is not set in the app's `.env`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Why is home pickup sometimes unavailable?\",\n  \"k\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200 or 503', () => pm.expect(pm.response.code).to.be.oneOf([200, 503]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/assistant/search",
+            "description": "Retrieval only, no chat model. Returns 503 when `OPENROUTER_API_KEY` is not set in the app's `.env`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"shipping from Gulf countries to Iraq\",\n  \"k\": 3,\n  \"minScore\": 0.3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200 or 503', () => pm.expect(pm.response.code).to.be.oneOf([200, 503]));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Signs in before each request in this folder, so the folder works on its own.",
+              "pm.sendRequest({",
+              "  url: pm.variables.replaceIn('{{baseUrl}}/api/auth/login'),",
+              "  method: 'POST',",
+              "  header: { 'Content-Type': 'application/json' },",
+              "  body: { mode: 'raw', raw: JSON.stringify({ email: pm.variables.get('email'), password: pm.variables.get('password') }) }",
+              "}, (err, res) => { if (err || res.code !== 200) console.error('Auto login failed', err || res.text()); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "email",
+      "value": "ksa@qacart.com"
+    },
+    {
+      "key": "password",
+      "value": "Test@1234"
+    },
+    {
+      "key": "shipmentId",
+      "value": ""
+    }
+  ]
+}

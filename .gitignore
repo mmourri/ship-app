@@ -50,3 +50,9 @@ lessons
 # svelte-kit generated output
 .svelte-kit
 /build
+
+# test-executor screenshots
+/tmp
+
+# Playwright MCP logs and screenshots
+.playwright-mcp/
