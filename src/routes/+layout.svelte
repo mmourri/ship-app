@@ -68,8 +68,12 @@
             </span>
           </div>
           <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium text-foreground truncate">{data.user.fullName}</p>
-            <p class="text-xs text-muted-foreground truncate">{data.user.email}</p>
+            <p data-testid="sidebar-user-name" class="text-sm font-medium text-foreground truncate">
+              {data.user.fullName}
+            </p>
+            <p data-testid="sidebar-user-email" class="text-xs text-muted-foreground truncate">
+              {data.user.email}
+            </p>
           </div>
         </div>
       </div>
@@ -92,6 +96,7 @@
       <div class="p-4 border-t border-border">
         <button
           type="button"
+          data-testid="sidebar-logout-button"
           onclick={logout}
           disabled={loggingOut}
           class="w-full flex items-center gap-3 px-4 py-3 text-muted-foreground hover:bg-ever-surface rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
