@@ -24,7 +24,8 @@ export class RegisterPage {
   constructor(private readonly page: Page) {}
 
   async goto() {
-    await this.page.goto('/register')
+    // Wait for SvelteKit to hydrate; filling earlier gets reset (the country select).
+    await this.page.goto('/register', { waitUntil: 'networkidle' })
   }
 
   async fillAccountInfo(email: string, password: string, confirmPassword: string) {
