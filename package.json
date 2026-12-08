@@ -12,7 +12,10 @@
     "setup": "prisma generate && prisma db push && prisma db seed",
     "seed": "prisma db seed",
     "ingest": "tsx scripts/ingest.ts",
-    "reset": "rm -f prisma/dev.db prisma/dev.db-shm prisma/dev.db-wal && npm run setup"
+    "reset": "rm -f prisma/dev.db prisma/dev.db-shm prisma/dev.db-wal && npm run setup",
+    "test:e2e": "playwright test -c playwright",
+    "test:e2e:ui": "playwright test -c playwright --ui",
+    "test:e2e:report": "playwright show-report playwright/playwright-report"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -33,6 +36,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@sveltejs/adapter-node": "^5.5.7",
     "@sveltejs/kit": "^2.70.2",
     "@sveltejs/vite-plugin-svelte": "^7.2.0",

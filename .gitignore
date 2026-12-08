@@ -56,3 +56,9 @@ lessons
 
 # Playwright MCP logs and screenshots
 .playwright-mcp/
+
+# Playwright
+/playwright/test-results/
+/playwright/playwright-report/
+/playwright/blob-report/
+/playwright/.cache/
