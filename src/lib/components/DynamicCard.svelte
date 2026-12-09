@@ -134,6 +134,7 @@
             {#if rule.type === 'select'}
               <select
                 id={name}
+                data-testid={`${name.replace(/([A-Z])/g, '-$1').toLowerCase()}-select`}
                 {name}
                 {value}
                 onchange={(e) => onChange(name, e.currentTarget.value)}
@@ -153,6 +154,7 @@
               <input
                 type="number"
                 id={name}
+                data-testid={`${name.replace(/([A-Z])/g, '-$1').toLowerCase()}-input`}
                 {name}
                 {value}
                 oninput={(e) => onChange(name, e.currentTarget.value)}
@@ -171,6 +173,7 @@
               <input
                 type="text"
                 id={name}
+                data-testid={`${name.replace(/([A-Z])/g, '-$1').toLowerCase()}-input`}
                 {name}
                 {value}
                 oninput={(e) => onChange(name, e.currentTarget.value)}

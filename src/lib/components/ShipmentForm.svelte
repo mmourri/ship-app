@@ -128,6 +128,7 @@
   <div class="flex justify-end gap-4">
     <button
       type="button"
+      data-testid="shipment-save-draft-button"
       onclick={() => state.submit(true)}
       disabled={state.loading}
       class="btn"

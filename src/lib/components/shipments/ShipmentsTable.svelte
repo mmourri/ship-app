@@ -131,7 +131,7 @@
       </thead>
       <tbody class="bg-muted divide-y divide-border">
         {#each shipments as shipment (shipment.id)}
-          <tr class="hover:bg-ever-surface">
+          <tr data-testid="shipments-table-row" class="hover:bg-ever-surface">
             <td class="px-4 py-4 whitespace-nowrap text-sm font-medium" data-menu-root>
               <button
                 type="button"
@@ -208,18 +208,18 @@
               {/if}
             </td>
 
-            <th scope="row" class="px-6 py-4 whitespace-nowrap text-sm font-medium text-foreground text-left">
+            <th scope="row" data-testid="shipments-tracking-number-cell" class="px-6 py-4 whitespace-nowrap text-sm font-medium text-foreground text-left">
               {shipment.status === 'draft' ? '-' : shipment.trackingNumber}
             </th>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground">{shipment.from.name}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground">{shipment.to.name}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
+            <td data-testid="shipments-sender-cell" class="px-6 py-4 whitespace-nowrap text-sm text-foreground">{shipment.from.name}</td>
+            <td data-testid="shipments-receiver-cell" class="px-6 py-4 whitespace-nowrap text-sm text-foreground">{shipment.to.name}</td>
+            <td data-testid="shipments-destination-cell" class="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
               {shipment.to.city}, {shipment.to.country}
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
+            <td data-testid="shipments-type-cell" class="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
               {t(`shipmentTypes.${shipment.service.shipmentType}`)}
             </td>
-            <td class="px-6 py-4 whitespace-nowrap">
+            <td data-testid="shipments-status-cell" class="px-6 py-4 whitespace-nowrap">
               {#if shipment.status === 'draft'}
                 <span
                   class="tag"

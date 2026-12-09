@@ -52,6 +52,7 @@
             <input
               type="radio"
               name="serviceType"
+              data-testid="service-{service.id.replaceAll('_', '-')}-radio"
               value={service.id}
               {checked}
               {disabled}

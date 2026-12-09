@@ -47,6 +47,7 @@
       </span>
       <output
         aria-labelledby="total-price-label"
+        data-testid="rate-total-price-text"
         aria-live="polite"
         class="text-2xl font-bold text-primary"
       >
