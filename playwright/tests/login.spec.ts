@@ -11,11 +11,18 @@ test('should log in an existing customer and show their account on the home page
   const loginPage = new LoginPage(page)
   const homePage = new HomePage(page)
 
-  await loginPage.goto()
-  await loginPage.login(email, password)
+  await test.step('Open the login page', async () => {
+    await loginPage.goto()
+  }, { box: true })
 
-  await expect(page).toHaveURL('/')
-  await expect(homePage.heading).toBeVisible()
-  await expect(homePage.sidebar.userName).toHaveText(fullName)
-  await expect(homePage.sidebar.userEmail).toHaveText(email)
+  await test.step('Log in with valid credentials', async () => {
+    await loginPage.login(email, password)
+  }, { box: true })
+
+  await test.step('Verify the customer lands on the home page', async () => {
+    await expect(page).toHaveURL('/')
+    await expect(homePage.heading).toBeVisible()
+    await expect(homePage.sidebar.userName).toHaveText(fullName)
+    await expect(homePage.sidebar.userEmail).toHaveText(email)
+  }, { box: true })
 })

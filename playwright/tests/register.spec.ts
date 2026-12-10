@@ -18,13 +18,26 @@ test('should register a new customer and log them in automatically', async ({ pa
   const registerPage = new RegisterPage(page)
   const homePage = new HomePage(page)
 
-  await registerPage.goto()
-  await registerPage.fillAccountInfo(email, password, password)
-  await registerPage.fillPersonalInfo(personalInfo)
-  await registerPage.submit()
+  await test.step('Open the sign up page', async () => {
+    await registerPage.goto()
+  }, { box: true })
 
-  await expect(page).toHaveURL('/')
-  await expect(homePage.heading).toBeVisible()
-  await expect(homePage.sidebar.userName).toHaveText(personalInfo.fullName)
-  await expect(homePage.sidebar.userEmail).toHaveText(email)
+  await test.step('Fill in the account information', async () => {
+    await registerPage.fillAccountInfo(email, password, password)
+  }, { box: true })
+
+  await test.step('Fill in the personal information', async () => {
+    await registerPage.fillPersonalInfo(personalInfo)
+  }, { box: true })
+
+  await test.step('Submit the sign up form', async () => {
+    await registerPage.submit()
+  }, { box: true })
+
+  await test.step('Verify the customer is logged in on the home page', async () => {
+    await expect(page).toHaveURL('/')
+    await expect(homePage.heading).toBeVisible()
+    await expect(homePage.sidebar.userName).toHaveText(personalInfo.fullName)
+    await expect(homePage.sidebar.userEmail).toHaveText(email)
+  }, { box: true })
 })

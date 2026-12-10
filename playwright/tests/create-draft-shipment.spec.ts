@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { HomePage } from '../pages/home.page'
 import { ShipmentsPage } from '../pages/shipments.page'
+import { AuthClient } from '../clients/auth.client'
 
-test('should save a domestic Jordan to Jordan shipment as a draft', async ({ page }) => {
+test('should save a domestic Jordan to Jordan shipment as a draft', async ({ page, request }) => {
   // Test data: a fresh Jordan sender, so the new draft never touches seed data.
   const sender = {
     email: `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@qacart.com`,
@@ -30,25 +31,50 @@ test('should save a domestic Jordan to Jordan shipment as a draft', async ({ pag
   const homePage = new HomePage(page)
   const shipmentsPage = new ShipmentsPage(page)
 
-  // Register through the API; the session cookie is shared with the page.
-  await page.request.post('/api/auth/register', { data: sender })
+  // API setup: login is covered by its own UI test, so skip its UI here.
+  // Register with the standalone `request` (its cookies never reach the browser),
+  // then log in with `page.request`, which shares the page's cookies.
+  await test.step('Register a new Jordan customer via API', async () => {
+    const response = await AuthClient.register(request, sender)
+    await expect(response).toBeOK()
+  }, { box: true })
 
-  await homePage.goto()
-  await homePage.fillReceiver(receiver)
-  await homePage.fillPackage(pkg)
-  await homePage.selectService(service)
-  await expect(homePage.totalPrice).toHaveText(expectedTotal)
+  await test.step('Log in via API', async () => {
+    const response = await AuthClient.login(page.request, sender.email, sender.password)
+    await expect(response).toBeOK()
+  }, { box: true })
 
-  await shipmentsPage.dismissPromoWhenShown()
-  await homePage.saveAsDraft()
+  await test.step('Open the create shipment page', async () => {
+    await homePage.goto()
+  }, { box: true })
 
-  await expect(page).toHaveURL('/shipments?success=true')
-  await expect(shipmentsPage.successMessage).toHaveText('Shipment saved successfully!')
-  await expect(shipmentsPage.rows).toHaveCount(1)
-  await expect(shipmentsPage.trackingNumberCells).toHaveText('-')
-  await expect(shipmentsPage.senderCells).toHaveText(sender.fullName)
-  await expect(shipmentsPage.receiverCells).toHaveText(receiver.fullName)
-  await expect(shipmentsPage.destinationCells).toHaveText(`${receiver.city}, ${receiver.country}`)
-  await expect(shipmentsPage.typeCells).toHaveText('Domestic')
-  await expect(shipmentsPage.statusCells).toHaveText('Draft')
+  await test.step('Fill in the Jordan receiver', async () => {
+    await homePage.fillReceiver(receiver)
+  }, { box: true })
+
+  await test.step('Fill in the package details', async () => {
+    await homePage.fillPackage(pkg)
+  }, { box: true })
+
+  await test.step('Select Domestic Standard and check the price', async () => {
+    await homePage.selectService(service)
+    await expect(homePage.totalPrice).toHaveText(expectedTotal)
+  }, { box: true })
+
+  await test.step('Save the shipment as a draft', async () => {
+    await shipmentsPage.dismissPromoWhenShown()
+    await homePage.saveAsDraft()
+  }, { box: true })
+
+  await test.step('Verify the draft appears in My Shipments', async () => {
+    await expect(page).toHaveURL('/shipments?success=true')
+    await expect(shipmentsPage.successMessage).toHaveText('Shipment saved successfully!')
+    await expect(shipmentsPage.rows).toHaveCount(1)
+    await expect(shipmentsPage.trackingNumberCells).toHaveText('-')
+    await expect(shipmentsPage.senderCells).toHaveText(sender.fullName)
+    await expect(shipmentsPage.receiverCells).toHaveText(receiver.fullName)
+    await expect(shipmentsPage.destinationCells).toHaveText(`${receiver.city}, ${receiver.country}`)
+    await expect(shipmentsPage.typeCells).toHaveText('Domestic')
+    await expect(shipmentsPage.statusCells).toHaveText('Draft')
+  }, { box: true })
 })
