@@ -7,7 +7,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  reporter: [['html', { outputFolder: './playwright-report', open: 'never' }]],
+  // In CI each shard writes a blob report; the workflow merges them into one HTML report.
+  reporter: process.env.CI
+    ? [['blob', { outputDir: './blob-report' }], ['list']]
+    : [['html', { outputFolder: './playwright-report', open: 'never' }]],
   use: {
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
