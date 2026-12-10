@@ -40,7 +40,11 @@ prisma/dev.db-journal
 shipping-app.iml
 
 
-.claude
+# Claude Code: ignore everything except the playwright skill
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/playwright/
 lessons
 
 # env
